@@ -1,0 +1,322 @@
+.roadmap-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeIn 0.3s ease;
+
+  .view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      background: #EEE9FF;
+      color: #8B5CF6;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #25243A;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: #6E6D8A;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .generator-card {
+    background: #FFFFFF;
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #25243A;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 0.85rem 1.15rem;
+        background: #F8F7FF;
+        border: 1.5px solid rgba(118, 87, 232, 0.15);
+        border-radius: 0.85rem;
+        font-family: inherit;
+        font-size: 0.925rem;
+        color: #25243A;
+        outline: none;
+        transition: all 0.2s;
+
+        &:focus {
+          border-color: #8B5CF6;
+          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+          background: #FFFFFF;
+        }
+      }
+    }
+
+    .generate-btn {
+      background: linear-gradient(135deg, #8B5CF6, #7657E8);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.95rem;
+      border-radius: 0.85rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+      transition: all 0.25s ease;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Active Roadmap Display */
+  .active-roadmap-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+
+    .progress-banner {
+      background: linear-gradient(135deg, #FFFFFF, #FAF9FF);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.06);
+
+      @media (max-width: 850px) {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .circle-progress-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .circle-progress {
+          width: 120px;
+          height: 120px;
+          border-radius: 50%;
+          background: #EEE9FF;
+          border: 6px solid #8B5CF6;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+
+          .val {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8B5CF6;
+            line-height: 1;
+          }
+
+          .lbl {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #6E6D8A;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+
+      .progress-meta {
+        h2 {
+          font-size: 1.4rem;
+          font-weight: 800;
+          color: #25243A;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          color: #6E6D8A;
+          font-size: 0.925rem;
+          line-height: 1.5;
+        }
+
+        .skill-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+          margin-top: 0.75rem;
+
+          .skill-tag {
+            background: #F8F7FF;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            color: #8B5CF6;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 1rem;
+          }
+        }
+      }
+    }
+
+    /* Day cards list */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      .day-card {
+        background: #FFFFFF;
+        border-radius: 1.25rem;
+        border: 1px solid rgba(139, 92, 246, 0.12);
+        padding: 1.5rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+
+        .day-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1.25rem;
+
+          .day-badge {
+            background: #EEE9FF;
+            color: #8B5CF6;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 0.6rem;
+          }
+
+          .day-focus {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #25243A;
+          }
+        }
+
+        .tasks-checklist {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          margin-bottom: 1.25rem;
+
+          .task-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            background: #F8F7FF;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+
+            &:hover {
+              background: #EEE9FF;
+            }
+
+            &.completed {
+              background: #E6F9F3;
+              color: #10B981;
+
+              .task-title {
+                text-decoration: line-through;
+                color: #6E6D8A;
+              }
+            }
+
+            .checkbox-box {
+              width: 22px;
+              height: 22px;
+              border-radius: 6px;
+              border: 2px solid #8B5CF6;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+
+              &.checked {
+                background: #10B981;
+                border-color: #10B981;
+                color: #FFFFFF;
+              }
+            }
+
+            .task-title {
+              font-size: 0.925rem;
+              font-weight: 600;
+              color: #25243A;
+              flex: 1;
+            }
+          }
+        }
+
+        .practice-problems-box {
+          background: #FAF9FF;
+          border-radius: 0.75rem;
+          padding: 1rem;
+          border: 1px dashed rgba(139, 92, 246, 0.25);
+
+          h4 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #8B5CF6;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+          }
+
+          ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+
+            li {
+              font-size: 0.85rem;
+              color: #25243A;
+            }
+          }
+        }
+      }
+    }
+  }
+}
